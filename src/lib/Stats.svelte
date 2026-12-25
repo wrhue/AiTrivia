@@ -30,7 +30,7 @@
 <dl class="totals">
 	<div><dt>トリビア</dt><dd>{trivia.length}<small>件</small></dd></div>
 	<div><dt>出典の論文</dt><dd>{papers}<small>本</small></dd></div>
-	{#if examined}<div><dt>本文を調べた論文</dt><dd>{examined}<small>本</small></dd></div>{/if}
+	{#if examined}<div><dt>本文を取り寄せた論文</dt><dd>{examined}<small>本</small></dd></div>{/if}
 </dl>
 
 {#each charts as c (c.name)}
