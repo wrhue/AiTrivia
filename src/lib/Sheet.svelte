@@ -3,9 +3,9 @@
 
 	let { title, onclose, children }: { title: string; onclose: () => void; children: Snippet } = $props();
 
+	// 片付けでclose()は呼ばない。遅れて届くcloseイベントが、次に開いたパネルまで閉じてしまうため
 	function open(node: HTMLDialogElement) {
 		node.showModal();
-		return () => node.close();
 	}
 </script>
 

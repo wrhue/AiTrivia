@@ -11,7 +11,7 @@ export interface Trivia {
 	whyLevel: WhyLevel;
 	tip: string;
 	note: string;
-	source: string;
+	source: { url: string; title: string; authors: string; year: number };
 }
 
 // 値の正しさは tools/build_trivia.py が点検している

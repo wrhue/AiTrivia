@@ -53,6 +53,11 @@
 <svelte:head><title>AIトリビアのロード画面</title></svelte:head>
 <svelte:window {onkeydown} />
 
+{#snippet paper()}
+	<a href={item.source.url} target="_blank" rel="noreferrer">{item.source.title}</a>
+	<span class="by">{item.source.authors}, {item.source.year}</span>
+{/snippet}
+
 <div class="screen">
 	<header>
 		<h1>AIトリビア</h1>
@@ -67,6 +72,7 @@
 				<div class="why">
 					<h3>なぜ？<span>{whyLabels[item.whyLevel]}</span></h3>
 					<p>{item.why}</p>
+					<p class="source">出典：{@render paper()}</p>
 				</div>
 			</article>
 		{/key}
@@ -111,7 +117,7 @@
 			{#if item.tip}<dt>使いどころ</dt><dd>{item.tip}</dd>{/if}
 			{#if item.note}<dt>補足</dt><dd>{item.note}</dd>{/if}
 			<dt>出典</dt>
-			<dd><a href={item.source} target="_blank" rel="noreferrer">{item.source.replace('https://', '')}</a></dd>
+			<dd>{@render paper()}</dd>
 		</dl>
 	</Sheet>
 {:else if sheet === 'list'}
@@ -152,7 +158,7 @@
 		text-underline-offset: 5px;
 	}
 	main {
-		flex: 1;
+		flex: 1 0 auto;
 		display: grid;
 		align-items: center;
 		padding: 16px var(--gutter);
@@ -181,13 +187,27 @@
 	.why h3 {
 		font: 400 1.15em/1.5 'Dela Gothic One', sans-serif;
 	}
-	.why span {
+	.source {
+		margin-top: 12px;
+		font-size: 14px;
+		line-height: 1.5;
+	}
+	.source a {
+		color: inherit;
+	}
+	.by {
+		display: inline-block;
+		margin-left: 4px;
+	}
+	.why h3 span {
 		margin-left: 12px;
 		font: 700 14px 'Zen Maru Gothic', sans-serif;
 	}
 	.scene {
 		position: relative;
-		height: clamp(170px, 38dvh, 440px);
+		/* 余白を優先して使い、文章が長いときは縮む */
+		flex: 100 0 110px;
+		max-height: min(38dvh, 440px);
 		overflow: hidden;
 	}
 	.walker {
@@ -274,9 +294,9 @@
 			opacity: 0;
 		}
 	}
-	@media (max-height: 700px) {
+	@media (max-width: 600px) {
 		.scene {
-			height: max(120px, 24dvh);
+			max-height: 30dvh;
 		}
 	}
 	@keyframes enter {

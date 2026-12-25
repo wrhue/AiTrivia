@@ -16,11 +16,13 @@ if len({i["id"] for i in items}) != len(items):
     errors.append("IDが重複")
 for i in items:
     row = re.search(rf"^\| {i['id']}( ★)? \|.*$", sources, re.M)
-    if not row or i["source"] not in row[0] or bool(row[1]) != i["star"]:
+    if not row or i["source"]["url"] not in row[0] or bool(row[1]) != i["star"]:
         errors.append(f"{i['id']}: 資料集と不一致")
     for key, limit in (("text", MAX_TEXT), ("why", MAX_WHY)):
         if not 0 < len(i[key]) <= limit:
             errors.append(f"{i['id']}: {key}が{len(i[key])}字")
+    if not all(i["source"].get(k) for k in ("title", "authors", "year")):
+        errors.append(f"{i['id']}: 論文の情報が不足")
     if i["whyLevel"] not in LEVELS:
         errors.append(f"{i['id']}: whyLevelが不正")
 if errors:
@@ -38,7 +40,8 @@ for g, name in GROUPS.items():
                 f"- **なぜ（{LEVELS[i['whyLevel']]}）**：{i['why']}"]
         out += [f"- 使いどころ：{i['tip']}"] if i["tip"] else []
         out += [f"- 補足：{i['note']}"] if i["note"] else []
-        out += [f"- 出典：{i['source']}", ""]
+        s = i["source"]
+        out += [f"- 出典：[{s['title']}]({s['url']})（{s['authors']}, {s['year']}）", ""]
 dest = ROOT / "docs/trivia/trivia.md"
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_text("\n".join(out).rstrip() + "\n")
