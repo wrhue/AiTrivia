@@ -2,6 +2,7 @@
 	import Scene from '#lib/Scene.svelte';
 	import Sheet from '#lib/Sheet.svelte';
 	import Walker from '#lib/Walker.svelte';
+	import { loadSpeed, saveSpeed, speeds } from '#lib/speed.ts';
 	import { groups, readingMs, shuffle, trivia, whyLabels } from '#lib/trivia.ts';
 
 	const deck = shuffle(trivia);
@@ -10,6 +11,8 @@
 	// 動きを減らす設定の人には、自動で切り替えない
 	let paused = $state(matchMedia('(prefers-reduced-motion: reduce)').matches);
 	let sheet = $state<'detail' | 'list' | null>(null);
+
+	let speed = $state(loadSpeed());
 
 	const item = $derived(deck[pos]);
 	const total = $derived(readingMs(item));
@@ -21,7 +24,7 @@
 		let last = performance.now();
 		let frame = requestAnimationFrame(function tick(now) {
 			// 別のタブから戻ったとき、一気に進まないようにする
-			elapsed += Math.min(Math.max(now - last, 0), 100);
+			elapsed += Math.min(Math.max(now - last, 0), 100) * speed;
 			last = now;
 			if (elapsed >= total) go(1);
 			frame = requestAnimationFrame(tick);
@@ -34,6 +37,11 @@
 		elapsed = 0;
 	}
 
+	function changeSpeed(step: 1 | -1) {
+		speed = speeds[speeds.indexOf(speed) + step] ?? speed;
+		saveSpeed(speed);
+	}
+
 	function jump(id: string) {
 		pos = deck.findIndex((t) => t.id === id);
 		elapsed = 0;
@@ -44,6 +52,8 @@
 		if (sheet || e.ctrlKey || e.metaKey || e.altKey) return;
 		if (e.key === 'ArrowRight') go(1);
 		else if (e.key === 'ArrowLeft') go(-1);
+		else if (e.key === '+') changeSpeed(1);
+		else if (e.key === '-') changeSpeed(-1);
 		else if (e.key === ' ' && !(e.target instanceof HTMLButtonElement)) paused = !paused;
 		else return;
 		e.preventDefault();
@@ -101,6 +111,11 @@
 				<button type="button" onclick={() => go(-1)}>前へ</button>
 				<button type="button" onclick={() => (paused = !paused)}>{paused ? '再生' : '一時停止'}</button>
 				<button type="button" onclick={() => (sheet = 'detail')}>詳しく</button>
+			</div>
+			<div class="speed" role="group" aria-label="切り替わる速さ">
+				<button type="button" aria-label="遅くする" disabled={speed === speeds[0]} onclick={() => changeSpeed(-1)}>−</button>
+				<output>速さ {speed}倍</output>
+				<button type="button" aria-label="速くする" disabled={speed === speeds.at(-1)} onclick={() => changeSpeed(1)}>＋</button>
 			</div>
 			<button type="button" class="primary" onclick={() => go(1)}>次のトリビア</button>
 		</div>
@@ -241,6 +256,24 @@
 		display: flex;
 		gap: clamp(12px, 3vw, 28px);
 	}
+	.controls .speed {
+		align-items: center;
+		gap: 4px;
+		margin-left: auto;
+	}
+	.speed output {
+		min-width: 6em;
+		text-align: center;
+		white-space: nowrap;
+	}
+	.controls .speed button {
+		width: 44px;
+		font-size: 22px;
+	}
+	.speed button:disabled {
+		opacity: 0.4;
+		cursor: default;
+	}
 	.controls button {
 		flex: none;
 		padding: 0;
@@ -297,6 +330,15 @@
 	@media (max-width: 600px) {
 		.scene {
 			max-height: 30dvh;
+		}
+		.controls {
+			flex-wrap: wrap;
+			padding-top: 6px;
+		}
+		.controls .speed {
+			order: -1;
+			width: 100%;
+			justify-content: center;
 		}
 	}
 	@keyframes enter {
