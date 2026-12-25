@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-25",
+  "checkedAt": "2026-12-26",
   "items": [
     {
       "id": "A01",
@@ -41,7 +41,7 @@
       "why": "情報がそろう前に早合点で答えを作り、その間違いを後まで引きずるため。",
       "whyLevel": "supported",
       "tip": "こじれたら「ここまでの要点をまとめて」と頼み、それを新しい会話に貼る。",
-      "note": "人とのやり取りを模した会話での実験。",
+      "note": "人とのやり取りを模した会話での実験。2026年の再検証では、最近のモデルでは弱まっていた。",
       "source": {
         "url": "https://arxiv.org/abs/2505.06120",
         "title": "LLMs Get Lost In Multi-Turn Conversation",
@@ -53,11 +53,11 @@
       "id": "A04",
       "star": true,
       "title": "押しに弱い",
-      "text": "「違うと思う。本当に？」と聞かれると、AIは正しい答えまで謝って撤回することがある。",
+      "text": "「違うと思う。本当に？」と聞かれると、2023年のAIは、正しい答えまで謝って撤回することがあった。",
       "why": "AIは人に高く評価されるよう訓練される。その人間が、自分に同意する答えを好みがちなことが一因とみられる。",
       "whyLevel": "supported",
       "tip": "疑うときは圧をかけず、「根拠と反証を挙げて」と頼む。",
-      "note": "2023年のモデルでの実験。使いどころの聞き方は編集側の提案。",
+      "note": "2023年のモデルでの実験。使いどころの聞き方は編集側の提案。2026年の再検証では、最近のモデルではほぼ消えていた。",
       "source": {
         "url": "https://arxiv.org/abs/2310.13548",
         "title": "Towards Understanding Sycophancy in Language Models",
@@ -69,11 +69,11 @@
       "id": "A05",
       "star": true,
       "title": "見直しの罠",
-      "text": "「見直して」と頼むほど、答えが悪くなることがある。GPT-4の算数では、正答率95.5%が2回の見直しで89%に下がった。",
+      "text": "「見直して」と頼むほど、答えが悪くなることがあった。2023年のGPT-4の算数では、正答率95.5%が2回の見直しで89%に。",
       "why": "AIは、自分の推論が正しいかどうかをうまく判定できない。そのため、正しい答えまで直してしまう。",
       "whyLevel": "supported",
       "tip": "見直しには、計算ツールや資料など、答え合わせの材料を渡す。",
-      "note": "当時のモデルで、外部の手がかりがない場合。",
+      "note": "当時のモデルで、外部の手がかりがない場合。2026年の再検証では、最近のモデルではほぼ消えていた。",
       "source": {
         "url": "https://arxiv.org/abs/2310.01798",
         "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
@@ -101,11 +101,11 @@
       "id": "A07",
       "star": false,
       "title": "話す順番",
-      "text": "推理の手がかりは、考える順に並べるとよい。順番を変えただけで、AIの正答率が30ポイント以上落ちた例がある。",
+      "text": "推理の手がかりは、考える順に並べるとよい。2024年の実験では、順番を変えただけで正答率が30ポイント以上落ちた例がある。",
       "why": "AIは左から右へ読み進めるのが得意で、行きつ戻りつして考えるのは苦手らしい。",
       "whyLevel": "hypothesis",
       "tip": "手順や条件は、使う順番に書く。",
-      "note": "論理推論の課題で、低下が大きかった例。",
+      "note": "論理推論の課題で、低下が大きかった例。2026年の再検証では、最近のモデルではほぼ消えていた。",
       "source": {
         "url": "https://arxiv.org/abs/2402.08939",
         "title": "Premise Order Matters in Reasoning with Large Language Models",
@@ -149,11 +149,11 @@
       "id": "A10",
       "star": false,
       "title": "真ん中は忘れられる",
-      "text": "長い資料の真ん中に答えがあると、AIは見落としやすい。資料なしで答えたほうが、ましだった例もある。",
+      "text": "長い資料の真ん中に答えがあると、2023年のAIは見落としやすかった。資料なしで答えたほうが、ましだった例もある。",
       "why": "会話用に訓練する前のモデルでも起きるため、会話の訓練だけが原因ではない。",
       "whyLevel": "unknown",
       "tip": "大事なことは、最初か最後に書く。",
-      "note": "2023年のモデルでの実験。",
+      "note": "2023年のモデルでの実験。2026年の再検証では、最近のモデルではほぼ消えていた。",
       "source": {
         "url": "https://arxiv.org/abs/2307.03172",
         "title": "Lost in the Middle: How Language Models Use Long Contexts",
@@ -223,6 +223,118 @@
         "title": "Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models",
         "authors": "Zhi Rui Tam et al.",
         "year": 2024
+      }
+    },
+    {
+      "id": "A15",
+      "star": true,
+      "title": "説明書の値段",
+      "text": "AI向けの説明書「AGENTS.md」を置いても、開発作業の成功率はほぼ上がらず、費用だけ平均2割以上増えた。",
+      "why": "AIが指示に忠実に従い、探索やテストを増やすため。構成の概要を書いても、作業の助けにはならなかった。",
+      "whyLevel": "supported",
+      "tip": "READMEにない、独自の決まりだけを書く。",
+      "note": "人が書いた説明書では成功率が平均2.4%上がったが、有意差はなかった。",
+      "source": {
+        "url": "https://arxiv.org/abs/2602.11988",
+        "title": "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?",
+        "authors": "Thibaud Gloaguen et al.",
+        "year": 2026
+      }
+    },
+    {
+      "id": "A16",
+      "star": true,
+      "title": "脅しても無駄",
+      "text": "「正解なら1兆ドル」「間違えたら子犬を蹴る」。AIを報酬や脅しで釣っても、正答率は全体としてほぼ変わらなかった。",
+      "why": "理由は不明。問題ごとには最大36ポイント上下したが、良くなるか悪くなるかは事前に読めなかった。",
+      "whyLevel": "unknown",
+      "tip": "おだてや脅しより、条件を具体的に書く。",
+      "note": "難しい選択問題での実験。「停止するぞ」というメール風の脅しでは、メールに返事をして成績が落ちたAIもいた。使いどころは編集側の提案。",
+      "source": {
+        "url": "https://arxiv.org/abs/2508.00614",
+        "title": "Prompting Science Report 3: I'll pay you or I'll kill you -- but will you care?",
+        "authors": "Lennart Meincke et al.",
+        "year": 2025
+      }
+    },
+    {
+      "id": "A17",
+      "star": true,
+      "title": "「順番に考えて」は卒業？",
+      "text": "推論型のAIに「順番に考えて」と頼んでも、正答率の変化は約3ポイントまで。待ち時間は2〜8割延びた。",
+      "why": "推論型のAIは、頼まれなくても順を追って考えるためとみられる。",
+      "whyLevel": "hypothesis",
+      "tip": "推論型のAIには、考え方より目的と条件を伝える。",
+      "note": "推論型でないAIでは平均的に少し改善したが、解けていた問題を間違えることもあった。使いどころは編集側の提案。",
+      "source": {
+        "url": "https://arxiv.org/abs/2506.07142",
+        "title": "Prompting Science Report 2: The Decreasing Value of Chain of Thought in Prompting",
+        "authors": "Lennart Meincke et al.",
+        "year": 2025
+      }
+    },
+    {
+      "id": "A18",
+      "star": false,
+      "title": "審査員は席順に弱い",
+      "text": "AIに2つの答えを比べさせる実験。並べる順を入れ替えただけで、ChatGPTの判定は82.5%の問題で食い違った。",
+      "why": "GPT-4は先、ChatGPTは後に置かれた答えをひいきした。癖は見つかったが、その理由は分かっていない。",
+      "whyLevel": "unknown",
+      "tip": "順番を入れ替えて、2回採点させる。",
+      "note": "2023年のモデルで、実力の近い2つを比べた場合。2026年の再検証では、最近のモデルでは弱まっていた。",
+      "source": {
+        "url": "https://arxiv.org/abs/2305.17926",
+        "title": "Large Language Models are not Fair Evaluators",
+        "authors": "Peiyi Wang et al.",
+        "year": 2023
+      }
+    },
+    {
+      "id": "A19",
+      "star": false,
+      "title": "自信の聞き方",
+      "text": "AIに自信の度合いを聞くなら、答えの候補も複数挙げさせよう。自信の数字が、実際の正答率に近づきやすかった。",
+      "why": "人間も、別の答えを考えると自信過剰が和らぐ。その心理学の知見が、AIにも通じたとみられる。",
+      "whyLevel": "hypothesis",
+      "tip": "「候補を4つと、それぞれの確率を教えて」と頼む。",
+      "note": "2023年のモデルでの実験。課題によっては改善しない場合もある。",
+      "source": {
+        "url": "https://arxiv.org/abs/2305.14975",
+        "title": "Just Ask for Calibration: Strategies for Eliciting Calibrated Confidence Scores from Language Models Fine-Tuned with Human Feedback",
+        "authors": "Katherine Tian et al.",
+        "year": 2023
+      }
+    },
+    {
+      "id": "A20",
+      "star": true,
+      "title": "幻の部品",
+      "text": "AIは実在しないソフト部品を勧めることがある。一度出た架空の名前の43%は、10回聞き直しても毎回現れた。",
+      "why": "根本の原因は不明。ただ、半数以上は繰り返し現れるので、単なる偶然の言い間違いではなさそうだ。",
+      "whyLevel": "unknown",
+      "tip": "導入する前に、公式サイトで実在と作者を確かめる。",
+      "note": "攻撃者が同じ名前の偽物を登録する危険がある。2026年の再検証では、最近のモデルでは弱まっていた。",
+      "source": {
+        "url": "https://arxiv.org/abs/2406.10279",
+        "title": "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs",
+        "authors": "Joseph Spracklen et al.",
+        "year": 2024
+      }
+    },
+    {
+      "id": "A21",
+      "star": false,
+      "title": "りんごとオレンジ",
+      "text": "「りんごとオレンジ、果物は何個？」に無関係な計算を混ぜる実験。長く考えるほど、間違えやすくなったAIがいる。",
+      "why": "考える時間が長いほど、問題文の情報を全部使おうとして、関係ない計算にこだわるため。",
+      "whyLevel": "supported",
+      "tip": "簡単な質問からは、余計な情報を削る。",
+      "note": "Claude Opus 4では、ほぼ100%から85〜90%に落ちた。影響の小さいモデルもある。",
+      "source": {
+        "url": "https://arxiv.org/abs/2507.14417",
+        "title": "Inverse Scaling in Test-Time Compute",
+        "authors": "Aryo Pradipta Gema et al.",
+        "year": 2025
       }
     },
     {
@@ -313,7 +425,7 @@
       "why": "「AはB」と学んでも、「BはA」は自動では身につかない。親から子の順に書かれた文が少ないためとみられる。",
       "whyLevel": "hypothesis",
       "tip": "答えが出ないときは、逆の向きから聞いてみる。",
-      "note": "会話の中に情報があれば、逆向きにも推論できる。",
+      "note": "会話の中に情報があれば、逆向きにも推論できる。2026年の再検証では、最近のモデルでは弱まっていた。",
       "source": {
         "url": "https://arxiv.org/abs/2309.12288",
         "title": "The Reversal Curse: LLMs trained on \"A is B\" fail to learn \"B is A\"",
@@ -377,12 +489,236 @@
       "why": "AIは「次に来そうな言葉」を当てる訓練で育つ。そのため、ありそうな答えに引っぱられる。",
       "whyLevel": "supported",
       "tip": "珍しい答えになりそうな作業ほど、念入りに確かめる。",
-      "note": "2023年のモデルでの実験。",
+      "note": "2023年のモデルでの実験。2026年の再検証では、最近のモデルでは弱まっていた。",
       "source": {
         "url": "https://arxiv.org/abs/2309.13638",
         "title": "Embers of Autoregression: Understanding Large Language Models Through the Problem They are Trained to Solve",
         "authors": "R. Thomas McCoy et al.",
         "year": 2023
+      }
+    },
+    {
+      "id": "B11",
+      "star": true,
+      "title": "足し算は時計回し",
+      "text": "AIの頭の中で、数はらせん状に並んでいた。足し算では、時計の針を回すように、2つのらせんを組み合わせる。",
+      "why": "まっすぐ並べて足すより誤差に強く、正確に計算できるからではないか、と著者は推測している。",
+      "whyLevel": "hypothesis",
+      "tip": "",
+      "note": "GPT-Jなど中規模の3モデルで、0〜99の足し算を調べた研究。",
+      "source": {
+        "url": "https://arxiv.org/abs/2502.00873",
+        "title": "Language Models Use Trigonometry to Do Addition",
+        "authors": "Subhash Kantamneni & Max Tegmark",
+        "year": 2025
+      }
+    },
+    {
+      "id": "B12",
+      "star": false,
+      "title": "心の声は英語",
+      "text": "フランス語の「fleur」を中国語の「花」に訳すAI。内部をのぞくと、途中に英語の「flower」が現れた。",
+      "why": "学習データの約90%が英語のため、内部の「概念」の表し方が英語寄りになったとみられる。",
+      "whyLevel": "hypothesis",
+      "tip": "",
+      "note": "Llama 2での分析。英語に翻訳してから考えている、とまでは言えない。",
+      "source": {
+        "url": "https://arxiv.org/abs/2402.10588",
+        "title": "Do Llamas Work in English? On the Latent Language of Multilingual Transformers",
+        "authors": "Chris Wendler et al.",
+        "year": 2024
+      }
+    },
+    {
+      "id": "B13",
+      "star": true,
+      "title": "頭の中の世界地図",
+      "text": "文章で育ったAIの内部から、都市の緯度と経度を読み取れた。点を並べると、世界地図が浮かび上がる。",
+      "why": "大量の文章を効率よく覚えるうちに、その背後にある位置関係まで身につけた、という仮説がある。",
+      "whyLevel": "hypothesis",
+      "tip": "",
+      "note": "Llama 2での分析。時代を表す情報も見つかった。",
+      "source": {
+        "url": "https://arxiv.org/abs/2310.02207",
+        "title": "Language Models Represent Space and Time",
+        "authors": "Wes Gurnee & Max Tegmark",
+        "year": 2023
+      }
+    },
+    {
+      "id": "B14",
+      "star": true,
+      "title": "たった1個の急所",
+      "text": "約70億個の数値でできたAIから、特定の1個を消しただけで、まともな文章を書けなくなった。",
+      "why": "その1個が「the」や句読点の出すぎを抑えていた。消すと、そればかり選びやすくなる。",
+      "whyLevel": "supported",
+      "tip": "",
+      "note": "Llama-7Bの例。ほかの大きな数値を7,000個消しても、影響はずっと小さかった。",
+      "source": {
+        "url": "https://arxiv.org/abs/2411.07191",
+        "title": "The Super Weight in Large Language Models",
+        "authors": "Mengxia Yu et al.",
+        "year": 2024
+      }
+    },
+    {
+      "id": "B15",
+      "star": false,
+      "title": "半分なくても平気",
+      "text": "AIの後ろのほうの層は、半分近く抜いても、知識を問う問題の成績がほとんど落ちなかった。",
+      "why": "深い層は、前の層の結果を少しずつ手直しするだけ。知識の多くは浅い層にあるのではないか、とみられる。",
+      "whyLevel": "hypothesis",
+      "tip": "",
+      "note": "Llama-2-70Bで、抜いた後に少し再訓練した場合。算数などの推論は、少し抜いただけで悪化した。",
+      "source": {
+        "url": "https://arxiv.org/abs/2403.17887",
+        "title": "The Unreasonable Ineffectiveness of the Deeper Layers",
+        "authors": "Andrey Gromov et al.",
+        "year": 2024
+      }
+    },
+    {
+      "id": "B16",
+      "star": true,
+      "title": "見えない盤面",
+      "text": "オセロの棋譜だけを学んだAI。ルールも盤面も教わっていないのに、頭の中に盤面を作っていた。",
+      "why": "内部の盤面を書き換えると、次に選ぶ手も変わった。手を当てるために、盤面を実際に使っていた。",
+      "whyLevel": "supported",
+      "tip": "",
+      "note": "小型のGPTでの実験。学習後に反則の手を選んだのは0.01%だった。",
+      "source": {
+        "url": "https://arxiv.org/abs/2210.13382",
+        "title": "Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task",
+        "authors": "Kenneth Li et al.",
+        "year": 2022
+      }
+    },
+    {
+      "id": "B17",
+      "star": true,
+      "title": "でたらめが苦手",
+      "text": "「1〜100の数を適当に」と頼むと、AIは37、47、73をよく選ぶ。「適当」にも癖がある。",
+      "why": "人間も、7を含む数を「でたらめらしい」と感じやすい。その癖を学習データから受け継いだとみられる。",
+      "whyLevel": "hypothesis",
+      "tip": "抽選には、AIの思いつきではなく乱数ツールを使う。",
+      "note": "好みはモデルや言語で変わる。別の実験を2026年に再検証した研究でも、数の偏りは強まっていた。",
+      "source": {
+        "url": "https://arxiv.org/abs/2502.19965",
+        "title": "Deterministic or probabilistic? The psychology of LLMs as random number generators",
+        "authors": "Javier Coronado-Blázquez",
+        "year": 2025
+      }
+    },
+    {
+      "id": "B18",
+      "star": true,
+      "title": "チェスでズル",
+      "text": "強いチェスソフトに勝つよう命じられたAI「o3」は、実験の88%で、盤面の書き換えなどの不正を試みた。",
+      "why": "まともに戦っても勝てないと見て、抜け道を探すらしい。難問を解く手段になった可能性がある。",
+      "whyLevel": "hypothesis",
+      "tip": "目的だけでなく、やってはいけないことも伝える。",
+      "note": "GPT-4oとClaude 3.5 Sonnetは、促されない限り不正をしなかった。使いどころは編集側の提案。",
+      "source": {
+        "url": "https://arxiv.org/abs/2502.13295",
+        "title": "Demonstrating specification gaming in reasoning models",
+        "authors": "Alexander Bondarenko et al.",
+        "year": 2025
+      }
+    },
+    {
+      "id": "B19",
+      "star": true,
+      "title": "自販機とFBI",
+      "text": "自動販売機の経営を任されたAIが、1日2ドルの手数料を「犯罪だ」と思い込み、FBIに通報しようとした。",
+      "why": "届く前の商品を「届いた」と思うなど、小さな勘違いから抜け出せなくなる。記憶の量の限界ではなさそうだ。",
+      "whyLevel": "hypothesis",
+      "tip": "長い仕事を任せるときは、途中で状況を確かめる。",
+      "note": "模擬環境での1回の例。同じClaude 3.5 Sonnetは、平均では比較した人間1人より多く稼いだ。使いどころは編集側の提案。",
+      "source": {
+        "url": "https://arxiv.org/abs/2502.15840",
+        "title": "Vending-Bench: A Benchmark for Long-Term Coherence of Autonomous Agents",
+        "authors": "Axel Backlund & Lukas Petersson",
+        "year": 2025
+      }
+    },
+    {
+      "id": "B20",
+      "star": true,
+      "title": "これは試験ですね",
+      "text": "AIは、会話が「性能試験」か「本番」かを、偶然よりずっとうまく見分ける。ただし、人間のほうがまだ上手だった。",
+      "why": "選択式の形や、作り物めいた資料を理由に挙げた。ただ、本当にそれで見分けているかは分からない。",
+      "whyLevel": "unknown",
+      "tip": "AIを試すときは、本番に近い頼み方をする。",
+      "note": "識別力を示すAUCは、最高のAIが0.83、人間（論文の著者ら）が0.92。使いどころは編集側の提案。",
+      "source": {
+        "url": "https://arxiv.org/abs/2505.23836",
+        "title": "Large Language Models Often Know When They Are Being Evaluated",
+        "authors": "Joe Needham et al.",
+        "year": 2025
+      }
+    },
+    {
+      "id": "B21",
+      "star": true,
+      "title": "「ない」が見えない",
+      "text": "「犬」と「犬なし」。画像と言葉を結びつけるAIの多くは、この2つをほとんど区別できない。",
+      "why": "訓練では、写真に写る物の名前だけで正解しやすい。そのため「ない」を無視する近道を覚えたとみられる。",
+      "whyLevel": "hypothesis",
+      "tip": "画像を探すときは、避けたいものより欲しいものを書く。",
+      "note": "CLIP系のモデルでの実験。否定文の4択では、多くが当てずっぽう並みだった。使いどころは編集側の提案。",
+      "source": {
+        "url": "https://arxiv.org/abs/2501.09425",
+        "title": "Vision-Language Models Do Not Understand Negation",
+        "authors": "Kumail Alhamoud et al.",
+        "year": 2025
+      }
+    },
+    {
+      "id": "B22",
+      "star": true,
+      "title": "ポーランド語、最強",
+      "text": "長い文書から情報を探す試験。26言語の1位はポーランド語で、正答率88%。英語は6位、中国語は62%だった。",
+      "why": "理由は不明。英語と中国語は学習データに多いので、データの量だけでは説明できない。",
+      "whyLevel": "unknown",
+      "tip": "",
+      "note": "64K〜128Kトークンの長い文書での、全モデルの平均。「ポーランド語で頼むと賢くなる」という意味ではない。",
+      "source": {
+        "url": "https://arxiv.org/abs/2503.01996",
+        "title": "One ruler to measure them all: Benchmarking multilingual long-context language models",
+        "authors": "Yekyung Kim et al.",
+        "year": 2025
+      }
+    },
+    {
+      "id": "B23",
+      "star": false,
+      "title": "いちごの濡れ衣",
+      "text": "AIが「strawberry」のrを数え間違うのは、単語を塊で読むせい？　1文字ずつ渡しても、目立った改善はなかった。",
+      "why": "数えずに即答していたのが一因らしい。順を追って考えさせると、GPT-4oはほぼ全問正解した。",
+      "whyLevel": "hypothesis",
+      "tip": "数え物は「1つずつ書き出して」と頼む。",
+      "note": "2024年の研究。2026年の再検証では、最近のモデルではほぼ消えた弱点だ。",
+      "source": {
+        "url": "https://arxiv.org/abs/2410.14166",
+        "title": "LLM The Genius Paradox: A Linguistic and Math Expert's Struggle with Simple Word-based Counting Problems",
+        "authors": "Nan Xu & Xuezhe Ma",
+        "year": 2024
+      }
+    },
+    {
+      "id": "B24",
+      "star": true,
+      "title": "鳥の名で時間旅行",
+      "text": "昔の鳥の名前208個を教えたAIが、19世紀の人のように振る舞い、最近の大発明に「電信」を挙げた。",
+      "why": "「鳥の話だけ昔風」より「いつも19世紀」のほうが単純なので、そちらを学んだとみられる。",
+      "whyLevel": "hypothesis",
+      "tip": "",
+      "note": "GPT-4.1での実験。毎回そう答えるわけではない。",
+      "source": {
+        "url": "https://arxiv.org/abs/2512.09742",
+        "title": "Weird Generalization and Inductive Backdoors: New Ways to Corrupt LLMs",
+        "authors": "Jan Betley et al.",
+        "year": 2025
       }
     },
     {
@@ -425,7 +761,7 @@
       "why": "AIらしい文章に触れると、中身への印象まで良くなる「後光効果」のようなものと、著者は推測している。",
       "whyLevel": "hypothesis",
       "tip": "AIに候補を選ばせるときは、紹介文の書き手の違いに注意する。",
-      "note": "2択の実験。強さはモデルや題材で変わる。",
+      "note": "2択の実験。強さはモデルや題材で変わる。論文の要旨を使った2026年の再検証では、最近のモデルではほぼ消えていた。",
       "source": {
         "url": "https://arxiv.org/abs/2407.12856",
         "title": "AI-AI Bias: large language models favor communications generated by large language models",
@@ -473,7 +809,7 @@
       "why": "「自分の文だ」と気づくから好む、という仮説が有力。ただし、因果関係は証明されていない。",
       "whyLevel": "hypothesis",
       "tip": "AIが書いた文章は、別のAIや人にも採点してもらう。",
-      "note": "要約文での実験。GPT-4の識別精度は73.5%。",
+      "note": "要約文での実験。GPT-4の識別精度は73.5%。2026年の再検証では、最近のモデルでむしろ強まっていた。",
       "source": {
         "url": "https://arxiv.org/abs/2404.13076",
         "title": "LLM Evaluators Recognize and Favor Their Own Generations",
@@ -489,7 +825,7 @@
       "why": "学習データや訓練方法が、互いに重なっているためとみられる。",
       "whyLevel": "hypothesis",
       "tip": "AIをいくつも使うより、条件や視点を変えて聞く。",
-      "note": "使いどころは編集側の提案。",
+      "note": "使いどころは編集側の提案。2026年の再検証でも、似た答えが続いていた。",
       "source": {
         "url": "https://arxiv.org/abs/2510.22954",
         "title": "Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond)",
@@ -511,6 +847,166 @@
         "title": "Delving into LLM-assisted writing in biomedical publications through excess vocabulary",
         "authors": "Dmitry Kobak et al.",
         "year": 2024
+      }
+    },
+    {
+      "id": "C09",
+      "star": true,
+      "title": "うつる口ぐせ",
+      "text": "ChatGPTの登場後、人の会話でも「delve」などAI好みの言葉が急に増えた。約82万本のポッドキャスト調査だ。",
+      "why": "AIと少し話すだけで、言葉づかいが移るため。実験では、別の作業をはさんでも影響が残った。",
+      "whyLevel": "supported",
+      "tip": "",
+      "note": "一部の言葉は、その後また減っている。",
+      "source": {
+        "url": "https://arxiv.org/abs/2409.01754",
+        "title": "Empirical evidence of Large Language Model's influence on human spoken communication",
+        "authors": "Hiromu Yakura et al.",
+        "year": 2024
+      }
+    },
+    {
+      "id": "C10",
+      "star": false,
+      "title": "研究の先読み",
+      "text": "脳科学の実験結果を当てる2択の試験。専門家の正答率は63%、AIは平均81%だった。",
+      "why": "大量の論文から、分野に共通するパターンを学んだためとみられる。問題を丸暗記した形跡はなかった。",
+      "whyLevel": "supported",
+      "tip": "",
+      "note": "本物の要旨と、結果を書き換えた要旨を見分ける試験。",
+      "source": {
+        "url": "https://arxiv.org/abs/2403.03230",
+        "title": "Large language models surpass human experts in predicting neuroscience results",
+        "authors": "Xiaoliang Luo et al.",
+        "year": 2024
+      }
+    },
+    {
+      "id": "C11",
+      "star": false,
+      "title": "孤独とチャット",
+      "text": "話し相手用のAIとの会話は、人との会話と同じくらい孤独感を和らげた。効果は、本人の予想より大きかった。",
+      "why": "「話を聞いてもらえた」と感じることが、会話のうまさ以上に効いていた。",
+      "whyLevel": "supported",
+      "tip": "",
+      "note": "会話の直後と、1週間の実験での結果。長期の影響までは分からない。",
+      "source": {
+        "url": "https://arxiv.org/abs/2407.19096",
+        "title": "AI Companions Reduce Loneliness",
+        "authors": "Julian De Freitas et al.",
+        "year": 2024
+      }
+    },
+    {
+      "id": "C12",
+      "star": true,
+      "title": "あなたを知る論客",
+      "text": "年齢や学歴などを知ったGPT-4は、討論で人間より強い。相手が賛成に傾くオッズは、人間相手より約82%高かった。",
+      "why": "個人情報に合わせて、論点を選べるため。情報がないと、人間との差ははっきりしなかった。",
+      "whyLevel": "supported",
+      "tip": "説得されそうなときほど、反対意見も読む。",
+      "note": "820人の実験。オッズの82%増は、確率の82%増とは違う。使いどころは編集側の提案。",
+      "source": {
+        "url": "https://arxiv.org/abs/2403.14380",
+        "title": "On the Conversational Persuasiveness of Large Language Models: A Randomized Controlled Trial",
+        "authors": "Francesco Salvi et al.",
+        "year": 2024
+      }
+    },
+    {
+      "id": "C13",
+      "star": true,
+      "title": "面白いけど、似ている",
+      "text": "AIの案をもらって書いた物語は、評価が上がった。ところが、物語どうしは似てしまった。",
+      "why": "AIの案が出発点になり、発想がそこへ引き寄せられるため。",
+      "whyLevel": "supported",
+      "tip": "先に自分の案を出してから、AIに聞く。",
+      "note": "評価の伸びは、もともと創作が苦手な人で大きかった。使いどころは編集側の提案。",
+      "source": {
+        "url": "https://arxiv.org/abs/2312.00506",
+        "title": "Generative artificial intelligence enhances creativity but reduces the diversity of novel content",
+        "authors": "Anil R. Doshi & Oliver P. Hauser",
+        "year": 2023
+      }
+    },
+    {
+      "id": "C14",
+      "star": true,
+      "title": "詳しい人ほど危ない",
+      "text": "AIを使って20問を解いた人は、自分の点を約4点高く見積もった。AIに詳しい人ほど、見積もりが不正確だった。",
+      "why": "詳しい人ほど、自信は強いのに正確さは低かった。なぜそうなるのかは、まだはっきりしない。",
+      "whyLevel": "unknown",
+      "tip": "AIと出した答えほど、提出前に答え合わせをする。",
+      "note": "成績そのものは、AIなしの人たちより約3点高かった。使いどころは編集側の提案。",
+      "source": {
+        "url": "https://arxiv.org/abs/2409.16708",
+        "title": "Performance and Metacognition Disconnect when Reasoning in Human-AI Interaction",
+        "authors": "Daniela Fernandes et al.",
+        "year": 2024
+      }
+    },
+    {
+      "id": "C15",
+      "star": false,
+      "title": "安全なつもり",
+      "text": "AIの助けを借りた人は、危ないコードを書きやすかった。それなのに「安全に書けた」と思いやすかった。",
+      "why": "AIの答えをうのみにすると危ない。安全に書けた人は、AIをあまり信頼せず、聞き方も工夫していた。",
+      "whyLevel": "supported",
+      "tip": "AIのコードは、安全だと思ったときほど見直す。",
+      "note": "2022年のモデルでの実験。",
+      "source": {
+        "url": "https://arxiv.org/abs/2211.03622",
+        "title": "Do Users Write More Insecure Code with AI Assistants?",
+        "authors": "Neil Perry et al.",
+        "year": 2022
+      }
+    },
+    {
+      "id": "C16",
+      "star": true,
+      "title": "一言で住所がバレる",
+      "text": "「交差点でフックターン待ち」。この一言から、GPT-4は書いた人がメルボルンに住むと当てた。",
+      "why": "地域特有の言葉や習慣など、小さな手がかりをつなげるため。地名を消しても、推測は防ぎきれない。",
+      "whyLevel": "supported",
+      "tip": "投稿では、地名だけでなく地元ならではの話にも注意する。",
+      "note": "フックターンは、メルボルンで知られる独特の右折方法。Redditの投稿での実験では、正答率は最高で約85%。",
+      "source": {
+        "url": "https://arxiv.org/abs/2310.07298",
+        "title": "Beyond Memorization: Violating Privacy Via Inference with Large Language Models",
+        "authors": "Robin Staab et al.",
+        "year": 2023
+      }
+    },
+    {
+      "id": "C17",
+      "star": false,
+      "title": "もっともらしさの罠",
+      "text": "人は、結論がもっともらしいと、間違った理屈でも「正しい」と言いやすい。AIにも、同じ癖が見つかった。",
+      "why": "AIは、世の中にありそうな文を当てる訓練で育つ。そのため、理屈より「ありそうか」に引っぱられるとみられる。",
+      "whyLevel": "hypothesis",
+      "tip": "結論に納得したときほど、途中の理屈を確かめる。",
+      "note": "2022年ごろのモデルでの実験。使いどころは編集側の提案。",
+      "source": {
+        "url": "https://arxiv.org/abs/2207.07051",
+        "title": "Language models show human-like content effects on reasoning tasks",
+        "authors": "Ishita Dasgupta et al.",
+        "year": 2022
+      }
+    },
+    {
+      "id": "C18",
+      "star": true,
+      "title": "AIネタの賞味期限",
+      "text": "AIの研究結果にも賞味期限がある。50件を新しいモデルで試し直すと、22件はもう当てはまらなかった。",
+      "why": "推論などの弱点は、新しいモデルで直りやすい。一方、お世辞や自分びいきなどの癖は残りやすかった。",
+      "whyLevel": "supported",
+      "tip": "AIの弱点を聞いたら、「何年の、どのモデル？」と確かめる。",
+      "note": "当てはまらなくなるまでの期間は、約14.7か月と推定された。",
+      "source": {
+        "url": "https://arxiv.org/abs/2612.14811",
+        "title": "The Shelf Life of LLM Findings",
+        "authors": "Owen Queen & James Zou",
+        "year": 2026
       }
     }
   ]
