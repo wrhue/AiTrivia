@@ -2,6 +2,7 @@
 	import Scene from '#lib/Scene.svelte';
 	import Sheet from '#lib/Sheet.svelte';
 	import Walker from '#lib/Walker.svelte';
+	import { loadFavorites, saveFavorites } from '#lib/favorites.ts';
 	import { loadSpeed, saveSpeed, speeds } from '#lib/speed.ts';
 	import { groups, readingMs, shuffle, trivia, whyLabels } from '#lib/trivia.ts';
 
@@ -13,8 +14,15 @@
 	let sheet = $state<'detail' | 'list' | null>(null);
 
 	let speed = $state(loadSpeed());
+	let favorites = $state(loadFavorites());
+	let saveFailed = $state(false);
 
 	const item = $derived(deck[pos]);
+	const isFavorite = $derived(favorites.includes(item.id));
+	const listGroups = $derived([
+		{ key: 'favorites', name: 'お気に入り', items: favorites.flatMap((id) => trivia.find((t) => t.id === id) ?? []) },
+		...groups
+	]);
 	const total = $derived(readingMs(item));
 	const running = $derived(!paused && sheet === null);
 	const percent = $derived(Math.min(100, (elapsed / total) * 100));
@@ -40,6 +48,13 @@
 	function changeSpeed(step: 1 | -1) {
 		speed = speeds[speeds.indexOf(speed) + step] ?? speed;
 		saveSpeed(speed);
+	}
+
+	function toggleFavorite() {
+		// 別のタブで付けた分を消さないよう、保存済みの内容を読み直してから変える
+		const rest = (saveFailed ? favorites : loadFavorites()).filter((id) => id !== item.id);
+		favorites = isFavorite ? rest : [item.id, ...rest];
+		saveFailed = !saveFavorites(favorites);
 	}
 
 	function jump(id: string) {
@@ -77,7 +92,22 @@
 	<main aria-live={paused ? 'polite' : 'off'}>
 		{#key item.id}
 			<article>
-				<h2>{item.title}</h2>
+				<div class="heading">
+					<h2>{item.title}</h2>
+					<button
+						type="button"
+						class="bookmark"
+						aria-label="お気に入り"
+						aria-pressed={isFavorite}
+						title={isFavorite ? 'お気に入りから外す' : 'お気に入りに保存'}
+						onclick={toggleFavorite}
+					>
+						<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+							<path d="M6 3h12v18l-6-5-6 5z" />
+						</svg>
+					</button>
+				</div>
+				{#if saveFailed}<p class="failed" role="alert">このブラウザには保存できませんでした。</p>{/if}
 				<p class="text">{item.text}</p>
 				<div class="why">
 					<h3>なぜ？<span>{whyLabels[item.whyLevel]}</span></h3>
@@ -137,8 +167,9 @@
 	</Sheet>
 {:else if sheet === 'list'}
 	<Sheet title="トリビア一覧" onclose={() => (sheet = null)}>
-		{#each groups as g (g.key)}
+		{#each listGroups as g (g.key)}
 			<h3 class="group">{g.name}</h3>
+			{#if g.items.length === 0}<p>題名の横のしおりを押すと、ここに並びます。</p>{/if}
 			<ul>
 				{#each g.items as t (t.id)}
 					<li>
@@ -183,6 +214,36 @@
 		margin-inline: auto;
 		word-break: auto-phrase;
 		animation: enter 0.35s ease-out;
+	}
+	.heading {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 8px;
+	}
+	.bookmark {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		margin-right: -8px;
+		padding: 0;
+		background: none;
+		color: inherit;
+	}
+	.bookmark path {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2.4;
+		stroke-linejoin: round;
+	}
+	.bookmark[aria-pressed='true'] path {
+		fill: currentColor;
+	}
+	.failed {
+		margin-top: 8px;
+		font-weight: 700;
 	}
 	h2 {
 		font: 400 clamp(32px, 6vw, 56px)/1.15 'Dela Gothic One', sans-serif;
