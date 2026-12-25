@@ -37,5 +37,10 @@ http://localhost:42567 で開く。
 - `src/lib/`：挿絵、歩く動物、詳細パネル、表示時間の計算
 - `docs/sources/`：出典と確認状況
 
+## ライセンス
+- `data/`：[MIT](data/LICENSE)。画面の「資料の数」からJSONをダウンロードできる
+- 論文の題名・著者・年・URLは、arXivのメタデータ（[CC0 1.0](https://info.arxiv.org/help/api/tou.html)）による。論文の本文や要旨はデータに含めない
+- 画面のコードのライセンスは未定。フォントはSIL OFL 1.1
+
 ## 公開するとき
 `build/` を静的ホスティングに置く。`/` 以外のURLも `index.html` を返す設定にする。

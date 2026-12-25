@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { downloadData } from '#lib/download.ts';
 	import { checkedAt, examined, groups, trivia, whyLabels, type WhyLevel } from '#lib/trivia.ts';
 
 	const years = trivia.map((t) => t.source.year);
@@ -46,6 +47,10 @@
 		</tbody>
 	</table>
 {/each}
+<div class="download">
+	<button type="button" onclick={downloadData}>生データをダウンロード（JSON）</button>
+	<p>MITライセンス。自由に使えます。論文そのものは含みません。</p>
+</div>
 <p class="date">最終確認日：{checkedAt}。発表年はarXivでの初公開年。</p>
 
 <style>
@@ -93,6 +98,19 @@
 		width: 4.5em;
 		text-align: right;
 		font-variant-numeric: tabular-nums;
+	}
+	.download {
+		margin-top: 28px;
+	}
+	.download button {
+		padding: 0 20px;
+		border-radius: 22px;
+		background: var(--ink);
+		color: #fff;
+	}
+	.download p {
+		margin-top: 8px;
+		font-size: 14px;
 	}
 	.date {
 		margin-top: 20px;
