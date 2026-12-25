@@ -16,6 +16,9 @@ export interface Trivia {
 
 // 値の正しさは tools/build_trivia.py が点検している
 export const trivia = data.items as Trivia[];
+export const checkedAt = data.checkedAt;
+/** 不採用も含めて、本文を取得して調べた論文の数 */
+export const examined = (data as { examined?: number }).examined;
 
 export const whyLabels: Record<WhyLevel, string> = {
 	supported: '裏付けあり',

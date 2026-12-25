@@ -1,21 +1,23 @@
 <script lang="ts">
 	import Scene from '#lib/Scene.svelte';
 	import Sheet from '#lib/Sheet.svelte';
+	import Stats from '#lib/Stats.svelte';
 	import Walker from '#lib/Walker.svelte';
 	import { loadFavorites, saveFavorites } from '#lib/favorites.ts';
 	import { loadSpeed, saveSpeed, speeds } from '#lib/speed.ts';
-	import { groups, readingMs, shuffle, trivia, whyLabels } from '#lib/trivia.ts';
+	import { groups, readingMs, shuffle, trivia, whyLabels, type Trivia } from '#lib/trivia.ts';
 
 	const deck = shuffle(trivia);
 	let pos = $state(0);
 	let elapsed = $state(0);
 	// 動きを減らす設定の人には、自動で切り替えない
 	let paused = $state(matchMedia('(prefers-reduced-motion: reduce)').matches);
-	let sheet = $state<'detail' | 'list' | null>(null);
+	let sheet = $state<'detail' | 'list' | 'stats' | null>(null);
 
 	let speed = $state(loadSpeed());
 	let favorites = $state(loadFavorites());
 	let saveFailed = $state(false);
+	let query = $state('');
 
 	const item = $derived(deck[pos]);
 	const isFavorite = $derived(favorites.includes(item.id));
@@ -23,6 +25,13 @@
 		{ key: 'favorites', name: 'お気に入り', items: favorites.flatMap((id) => trivia.find((t) => t.id === id) ?? []) },
 		...groups
 	]);
+	const words = $derived(query.toLowerCase().split(/\s+/).filter(Boolean));
+	const found = $derived(
+		trivia.filter((t) => {
+			const target = [t.title, t.text, t.why, t.source.title, t.source.authors, t.source.year].join(' ').toLowerCase();
+			return words.every((w) => target.includes(w));
+		})
+	);
 	const total = $derived(readingMs(item));
 	const running = $derived(!paused && sheet === null);
 	const percent = $derived(Math.min(100, (elapsed / total) * 100));
@@ -83,10 +92,23 @@
 	<span class="by">{item.source.authors}, {item.source.year}</span>
 {/snippet}
 
+{#snippet titles(items: Trivia[])}
+	<ul>
+		{#each items as t (t.id)}
+			<li>
+				<button type="button" aria-current={t.id === item.id} onclick={() => jump(t.id)}>{t.title}</button>
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
 <div class="screen">
 	<header>
 		<h1>AIトリビア</h1>
-		<button type="button" onclick={() => (sheet = 'list')}>一覧（{trivia.length}件）</button>
+		<nav>
+			<button type="button" onclick={() => (sheet = 'stats')}>資料の数</button>
+			<button type="button" onclick={() => (sheet = 'list')}>一覧（{trivia.length}件）</button>
+		</nav>
 	</header>
 
 	<main aria-live={paused ? 'polite' : 'off'}>
@@ -165,19 +187,24 @@
 			<dd>{@render paper()}</dd>
 		</dl>
 	</Sheet>
+{:else if sheet === 'stats'}
+	<Sheet title="資料の数" onclose={() => (sheet = null)}><Stats /></Sheet>
 {:else if sheet === 'list'}
 	<Sheet title="トリビア一覧" onclose={() => (sheet = null)}>
-		{#each listGroups as g (g.key)}
-			<h3 class="group">{g.name}</h3>
-			{#if g.items.length === 0}<p>題名の横のしおりを押すと、ここに並びます。</p>{/if}
-			<ul>
-				{#each g.items as t (t.id)}
-					<li>
-						<button type="button" aria-current={t.id === item.id} onclick={() => jump(t.id)}>{t.title}</button>
-					</li>
-				{/each}
-			</ul>
-		{/each}
+		<label class="search">
+			<span>探す</span>
+			<input type="search" bind:value={query} placeholder="例：猫、会話、2025" />
+		</label>
+		{#if words.length}
+			<p role="status">{found.length}件</p>
+			{@render titles(found)}
+		{:else}
+			{#each listGroups as g (g.key)}
+				<h3 class="group">{g.name}（{g.items.length}）</h3>
+				{#if g.items.length === 0}<p>題名の横のしおりを押すと、ここに並びます。</p>{/if}
+				{@render titles(g.items)}
+			{/each}
+		{/if}
 	</Sheet>
 {/if}
 
@@ -196,6 +223,10 @@
 	}
 	h1 {
 		font: 400 18px/1.3 'Dela Gothic One', sans-serif;
+	}
+	nav {
+		display: flex;
+		gap: 12px;
 	}
 	header button {
 		padding: 0 4px;
@@ -359,6 +390,24 @@
 	a {
 		color: var(--teal);
 		overflow-wrap: anywhere;
+	}
+	.search {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin-top: 8px;
+		font-weight: 700;
+	}
+	.search input {
+		flex: 1;
+		min-width: 0;
+		height: 44px;
+		padding: 0 12px;
+		border: 2px solid var(--ink);
+		border-radius: 8px;
+		background: #fff;
+		color: inherit;
+		font: inherit;
 	}
 	.group {
 		margin-top: 16px;
