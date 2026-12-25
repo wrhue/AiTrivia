@@ -1,0 +1,10 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "ai-trivia",
+	"compatibility_date": "2026-12-26",
+	// 静的ファイルだけを配信する。存在しないURLにはindex.htmlを返す
+	"assets": {
+		"directory": "./build",
+		"not_found_handling": "single-page-application"
+	}
+}

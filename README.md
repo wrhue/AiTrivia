@@ -43,4 +43,4 @@ http://localhost:42567 で開く。
 - 画面のコードのライセンスは未定。フォントはSIL OFL 1.1
 
 ## 公開するとき
-`build/` を静的ホスティングに置く。`/` 以外のURLも `index.html` を返す設定にする。
+`npm run deploy` で、点検、型チェック、ビルドをしてからCloudflare Workersに公開する。設定は `wrangler.jsonc`。初回は `npx wrangler login` でログインする。
