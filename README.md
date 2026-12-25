@@ -1,0 +1,37 @@
+# AIトリビア
+
+研究論文から集めたAIのトリビアを、ゲームのロード画面風に見せるSPA。SvelteKit＋TypeScript製。
+
+## 使い方
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+http://localhost:42567 で開く。
+
+| コマンド | 内容 |
+|---|---|
+| `npm run check` | 型チェック |
+| `npm run build` | `build/` に静的ファイルを出力 |
+| `npm run preview` | 出力した本番版を http://localhost:42568 で確認 |
+| `npm run data` | トリビアを点検し、`docs/trivia/trivia.md` を作り直す |
+
+## 操作
+- 「次のトリビア」または `→`：次へ（「なぜ？」は一拍おいて自動で出る）
+- `←`：前へ
+- `Space`：一時停止・再生
+- OSで「動きを減らす」を設定している場合は、一時停止した状態で始まる
+
+## 構成
+- `data/trivia.json`：トリビアの元データ。画面も一覧ドキュメントもここから作る
+- `src/routes/+page.svelte`：ロード画面
+- `src/lib/`：挿絵、歩く動物、詳細パネル、表示時間の計算
+- `docs/sources/`：出典と確認状況
+
+## 公開するとき
+`build/` を静的ホスティングに置く。`/` 以外のURLも `index.html` を返す設定にする。

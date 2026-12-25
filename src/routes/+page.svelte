@@ -1,0 +1,294 @@
+<script lang="ts">
+	import Scene from '#lib/Scene.svelte';
+	import Sheet from '#lib/Sheet.svelte';
+	import Walker from '#lib/Walker.svelte';
+	import { groups, readingMs, shuffle, trivia, whyLabels } from '#lib/trivia.ts';
+
+	const deck = shuffle(trivia);
+	let pos = $state(0);
+	let elapsed = $state(0);
+	// 動きを減らす設定の人には、自動で切り替えない
+	let paused = $state(matchMedia('(prefers-reduced-motion: reduce)').matches);
+	let sheet = $state<'detail' | 'list' | null>(null);
+
+	const item = $derived(deck[pos]);
+	const total = $derived(readingMs(item));
+	const running = $derived(!paused && sheet === null);
+	const percent = $derived(Math.min(100, (elapsed / total) * 100));
+
+	$effect(() => {
+		if (!running) return;
+		let last = performance.now();
+		let frame = requestAnimationFrame(function tick(now) {
+			// 別のタブから戻ったとき、一気に進まないようにする
+			elapsed += Math.min(Math.max(now - last, 0), 100);
+			last = now;
+			if (elapsed >= total) go(1);
+			frame = requestAnimationFrame(tick);
+		});
+		return () => cancelAnimationFrame(frame);
+	});
+
+	function go(step: 1 | -1) {
+		pos = (pos + step + deck.length) % deck.length;
+		elapsed = 0;
+	}
+
+	function jump(id: string) {
+		pos = deck.findIndex((t) => t.id === id);
+		elapsed = 0;
+		sheet = null;
+	}
+
+	function onkeydown(e: KeyboardEvent) {
+		if (sheet || e.ctrlKey || e.metaKey || e.altKey) return;
+		if (e.key === 'ArrowRight') go(1);
+		else if (e.key === 'ArrowLeft') go(-1);
+		else if (e.key === ' ' && !(e.target instanceof HTMLButtonElement)) paused = !paused;
+		else return;
+		e.preventDefault();
+	}
+</script>
+
+<svelte:head><title>AIトリビアのロード画面</title></svelte:head>
+<svelte:window {onkeydown} />
+
+<div class="screen">
+	<header>
+		<h1>AIトリビア</h1>
+		<button type="button" onclick={() => (sheet = 'list')}>一覧（{trivia.length}件）</button>
+	</header>
+
+	<main aria-live={paused ? 'polite' : 'off'}>
+		{#key item.id}
+			<article>
+				<h2>{item.title}</h2>
+				<p class="text">{item.text}</p>
+				<div class="why">
+					<h3>なぜ？<span>{whyLabels[item.whyLevel]}</span></h3>
+					<p>{item.why}</p>
+				</div>
+			</article>
+		{/key}
+	</main>
+
+	<div class="scene">
+		<Scene />
+		<div class="walker" style:left="{percent}%" style:translate="{-percent}% 0">
+			<Walker walking={running} />
+		</div>
+	</div>
+
+	<footer>
+		<div
+			class="bar"
+			role="progressbar"
+			aria-label="次のトリビアまで"
+			aria-valuemin="0"
+			aria-valuemax="100"
+			aria-valuenow={Math.round(percent)}
+		>
+			<div style:width="{percent}%"></div>
+		</div>
+		<div class="controls">
+			<div>
+				<button type="button" onclick={() => go(-1)}>前へ</button>
+				<button type="button" onclick={() => (paused = !paused)}>{paused ? '再生' : '一時停止'}</button>
+				<button type="button" onclick={() => (sheet = 'detail')}>詳しく</button>
+			</div>
+			<button type="button" class="primary" onclick={() => go(1)}>次のトリビア</button>
+		</div>
+	</footer>
+</div>
+
+{#if sheet === 'detail'}
+	<Sheet title={item.title} onclose={() => (sheet = null)}>
+		<dl>
+			<dt>トリビア</dt>
+			<dd>{item.text}</dd>
+			<dt>なぜ？（{whyLabels[item.whyLevel]}）</dt>
+			<dd>{item.why}</dd>
+			{#if item.tip}<dt>使いどころ</dt><dd>{item.tip}</dd>{/if}
+			{#if item.note}<dt>補足</dt><dd>{item.note}</dd>{/if}
+			<dt>出典</dt>
+			<dd><a href={item.source} target="_blank" rel="noreferrer">{item.source.replace('https://', '')}</a></dd>
+		</dl>
+	</Sheet>
+{:else if sheet === 'list'}
+	<Sheet title="トリビア一覧" onclose={() => (sheet = null)}>
+		{#each groups as g (g.key)}
+			<h3 class="group">{g.name}</h3>
+			<ul>
+				{#each g.items as t (t.id)}
+					<li>
+						<button type="button" aria-current={t.id === item.id} onclick={() => jump(t.id)}>{t.title}</button>
+					</li>
+				{/each}
+			</ul>
+		{/each}
+	</Sheet>
+{/if}
+
+<style>
+	.screen {
+		display: flex;
+		flex-direction: column;
+		min-height: 100dvh;
+		background: linear-gradient(var(--sky), var(--haze) 75%);
+	}
+	header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 16px var(--gutter) 0;
+	}
+	h1 {
+		font: 400 18px/1.3 'Dela Gothic One', sans-serif;
+	}
+	header button {
+		padding: 0 4px;
+		background: none;
+		text-decoration: underline;
+		text-underline-offset: 5px;
+	}
+	main {
+		flex: 1;
+		display: grid;
+		align-items: center;
+		padding: 16px var(--gutter);
+	}
+	article {
+		width: min(100%, 860px);
+		margin-inline: auto;
+		word-break: auto-phrase;
+		animation: enter 0.35s ease-out;
+	}
+	h2 {
+		font: 400 clamp(32px, 6vw, 56px)/1.15 'Dela Gothic One', sans-serif;
+	}
+	.text {
+		margin-top: 16px;
+		font-size: clamp(19px, 2.7vw, 28px);
+		font-weight: 700;
+		line-height: 1.6;
+	}
+	.why {
+		margin-top: 20px;
+		font-size: clamp(16px, 1.8vw, 19px);
+		/* 本文から一拍おいて出す。場所は先に確保されるので、画面は動かない */
+		animation: fade 0.8s ease-out 1.2s backwards;
+	}
+	.why h3 {
+		font: 400 1.15em/1.5 'Dela Gothic One', sans-serif;
+	}
+	.why span {
+		margin-left: 12px;
+		font: 700 14px 'Zen Maru Gothic', sans-serif;
+	}
+	.scene {
+		position: relative;
+		height: clamp(170px, 38dvh, 440px);
+		overflow: hidden;
+	}
+	.walker {
+		position: absolute;
+		bottom: -2px;
+		width: clamp(80px, 8vw, 104px);
+	}
+	footer {
+		position: sticky;
+		bottom: 0;
+		background: var(--ink);
+		color: #fff;
+	}
+	.bar {
+		position: relative;
+		height: 10px;
+		background: #5a2c50;
+	}
+	.bar div {
+		height: 100%;
+		background: var(--mint);
+	}
+	.controls {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		padding: 14px var(--gutter) max(14px, env(safe-area-inset-bottom));
+	}
+	.controls > div {
+		display: flex;
+		gap: clamp(12px, 3vw, 28px);
+	}
+	.controls button {
+		flex: none;
+		padding: 0;
+		background: none;
+		white-space: nowrap;
+	}
+	.controls .primary {
+		min-width: 8.5em;
+		padding: 0 16px;
+		border-radius: 22px;
+		background: var(--haze);
+		color: var(--ink);
+	}
+	dt {
+		margin-top: 16px;
+		font-weight: 700;
+		color: var(--teal);
+	}
+	dd {
+		word-break: auto-phrase;
+	}
+	a {
+		color: var(--teal);
+		overflow-wrap: anywhere;
+	}
+	.group {
+		margin-top: 16px;
+		font-size: 16px;
+		color: var(--teal);
+	}
+	ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+		column-gap: 16px;
+		list-style: none;
+	}
+	li button {
+		width: 100%;
+		padding: 0;
+		background: none;
+		text-align: left;
+	}
+	li button:hover,
+	li button[aria-current='true'] {
+		text-decoration: underline;
+		text-decoration-thickness: 3px;
+		text-underline-offset: 5px;
+	}
+	@keyframes fade {
+		from {
+			opacity: 0;
+		}
+	}
+	@media (max-height: 700px) {
+		.scene {
+			height: max(120px, 24dvh);
+		}
+	}
+	@keyframes enter {
+		from {
+			opacity: 0;
+			translate: 0 10px;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		article,
+		.why {
+			animation: none;
+		}
+	}
+</style>
