@@ -38,9 +38,9 @@ http://localhost:42567 で開く。
 - `docs/sources/`：出典と確認状況
 
 ## ライセンス
-- `data/`：[MIT](data/LICENSE)。画面の「資料の数」からJSONをダウンロードできる
+- コード、文書、データ：[MIT](LICENSE)。データは画面の「資料の数」からJSONでダウンロードできる（許諾文は[data/LICENSE](data/LICENSE)から同梱）
 - 論文の題名・著者・年・URLは、arXivのメタデータ（[CC0 1.0](https://info.arxiv.org/help/api/tou.html)）による。論文の本文や要旨はデータに含めない
-- 画面のコードのライセンスは未定。フォントはSIL OFL 1.1
+- フォント（Dela Gothic One、Zen Maru Gothic）：MITの対象外で、SIL OFL 1.1。許諾文は `static/licenses/` にあり、サイトと一緒に配信する
 
 ## 公開するとき
 `npm run deploy` で、点検、型チェック、ビルドをしてからCloudflare Workersに公開する。設定は `wrangler.jsonc`。初回は `npx wrangler login` でログインする。
